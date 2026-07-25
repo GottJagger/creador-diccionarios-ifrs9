@@ -1,0 +1,49 @@
+CREADOR DE DICCIONARIOS 2.3.0
+=============================
+
+QUE HACE:
+  Toma uno o VARIOS *_DATUM.csv y para cada uno genera:
+    - diccionario_<objeto>.csv
+    - Diccionario_<objeto>_<version>.xlsx   (formato Gobierno de Datos)
+    - historial_<objeto>.html               (historial + comparador visual)
+  Y guarda todo en historial.db (SQLite).
+
+NOVEDADES 2.3.0:
+  - UN SOLO html por objeto, que se sobrescribe en cada corrida.
+    Ya no se acumula un archivo por cada salto de version.
+  - Adentro trae un selector para comparar CUALQUIER par de versiones
+    (v1 vs v3, v2 vs v5, lo que necesites), no solo el ultimo salto.
+
+COMO USAR:
+  1. Deja en esta carpeta:
+       - uno o varios  *_DATUM.csv
+       - la plantilla  PLANTILLA_DD.xlsx  (ya incluida)
+  2. Ejecuta:  python "Creador de diccionarios.py"
+  3. La primera vez crea un <objeto>_META.txt por cada DATUM.
+     Completalos y volve a ejecutar.
+  4. Para la siguiente version: actualiza el DATUM, sube el numero en la
+     linea "Version:" del _META.txt, y ejecuta de nuevo.
+
+ARCHIVOS:
+  Creador de diccionarios.py   el generador
+  historial.py                 historial + reporte HTML
+  PLANTILLA_DD.xlsx            solo presta el formato del DD-Object
+  historial.db                 se crea solo; es el historico. NO lo borres.
+
+SOBRE LAS VERSIONES:
+  La version se lee de la linea "Version:" del _META.txt (default 1.0.0).
+  Si ejecutas dos veces con la MISMA version, se reemplaza (no duplica).
+
+QUE CUENTA COMO CAMBIO:
+  Tecnicos      : tipo, longitud, enteros, decimales, signo, formato,
+                  llave, obligatorio, tokenizado, catalogo
+  Documentacion : naming, nombre logico, descripciones
+  Posicion      : se reporta aparte, para no confundirlo con un cambio real
+  La identidad de cada campo es su "Nombre legacy (Campo)".
+
+SI VENIS DE LA 2.2.0:
+  Podes borrar los archivos viejos "cambios_*.html": el historial.db los
+  tiene todos y el nuevo html los reemplaza.
+
+REQUISITOS:  pip install pandas openpyxl
+  (SQLite ya viene incluido en Python)

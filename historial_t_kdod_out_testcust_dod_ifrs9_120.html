@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historial · t_kdod_out_testcust_dod_ifrs9_120</title>
+<style>
+:root{
+  --papel:#FAFAF7; --tinta:#161A22; --tinta-suave:#5C6472;
+  --linea:#DEDED6; --linea-fuerte:#B9B9AE;
+  --alta:#186B4C; --alta-fondo:#E8F3ED;
+  --baja:#9E2A2A; --baja-fondo:#F8EAEA;
+  --mod:#8A5A08;  --mod-fondo:#FBF1DE;
+  --quieto:#6B7280;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:0; background:var(--papel); color:var(--tinta);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px; line-height:1.5;
+}
+.envoltura{max-width:1180px; margin:0 auto; padding:32px 24px 72px}
+code,.mono{font-family:Consolas,"Cascadia Mono","SF Mono",Menlo,monospace}
+
+.tapa{border-bottom:2px solid var(--tinta); padding-bottom:20px; margin-bottom:24px}
+.tapa .etiqueta{
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--tinta-suave); margin-bottom:10px;
+}
+.tapa h1{
+  margin:0; font-size:26px; font-weight:600; letter-spacing:-.01em;
+  font-family:Consolas,"Cascadia Mono",Menlo,monospace; word-break:break-all;
+}
+
+/* selector de versiones */
+.comparador{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:16px 18px; background:#fff; border:1px solid var(--linea-fuerte);
+  margin-bottom:28px;
+}
+.comparador label{
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--tinta-suave); margin-right:-6px;
+}
+.comparador select{
+  font-family:Consolas,Menlo,monospace; font-size:14px; font-weight:600;
+  padding:6px 10px; border:1px solid var(--linea-fuerte); border-radius:3px;
+  background:var(--papel); color:var(--tinta); cursor:pointer;
+}
+.comparador select:focus{outline:2px solid var(--tinta); outline-offset:-1px}
+.comparador .flecha{color:var(--tinta-suave); font-size:16px}
+.comparador .conteo{
+  margin-left:auto; font-size:12px; color:var(--tinta-suave);
+  font-family:Consolas,Menlo,monospace;
+}
+
+.resumen{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  gap:1px; background:var(--linea); border:1px solid var(--linea);
+  margin-bottom:28px;
+}
+.tarjeta{background:var(--papel); padding:16px 18px}
+.tarjeta .n{font-size:30px; font-weight:600; line-height:1; font-family:Consolas,Menlo,monospace}
+.tarjeta .t{
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--tinta-suave); margin-top:8px;
+}
+.tarjeta.a .n{color:var(--alta)} .tarjeta.b .n{color:var(--baja)}
+.tarjeta.m .n{color:var(--mod)}  .tarjeta.q .n{color:var(--quieto)}
+
+.barra{margin-bottom:28px}
+#buscar{
+  width:100%; padding:10px 14px; font-size:14px; font-family:inherit;
+  border:1px solid var(--linea-fuerte); border-radius:3px; background:#fff;
+}
+#buscar:focus{outline:2px solid var(--tinta); outline-offset:-1px}
+
+section{margin-bottom:36px}
+h2{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--linea-fuerte);
+  display:flex; align-items:baseline; gap:10px;
+}
+h2 .cuenta{
+  font-family:Consolas,Menlo,monospace; letter-spacing:0; font-size:12px;
+  color:var(--tinta-suave); font-weight:400;
+}
+table{width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--linea)}
+th{
+  text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--tinta-suave); font-weight:600; padding:9px 12px;
+  border-bottom:1px solid var(--linea-fuerte); background:var(--papel);
+}
+td{padding:9px 12px; border-bottom:1px solid var(--linea); vertical-align:top}
+tr:last-child td{border-bottom:none}
+.campo{font-family:Consolas,Menlo,monospace; font-weight:600; white-space:nowrap}
+.marca{
+  display:inline-block; width:3px; height:14px; vertical-align:-2px;
+  margin-right:9px; border-radius:1px;
+}
+.marca.a{background:var(--alta)} .marca.b{background:var(--baja)}
+.marca.m{background:var(--mod)}
+tr.fila-a{background:var(--alta-fondo)} tr.fila-b{background:var(--baja-fondo)}
+tr.fila-m{background:var(--mod-fondo)}
+
+.cambio{display:block; margin-bottom:5px; font-size:13px}
+.cambio:last-child{margin-bottom:0}
+.cambio .que{color:var(--tinta-suave); margin-right:7px}
+.antes{
+  font-family:Consolas,Menlo,monospace; text-decoration:line-through;
+  color:var(--baja); opacity:.85;
+}
+.despues{font-family:Consolas,Menlo,monospace; color:var(--alta); font-weight:600}
+.a-b{color:var(--tinta-suave); margin:0 5px}
+.vacio{font-style:italic; opacity:.6}
+.recorte{display:inline-block; max-width:340px; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom}
+
+details{border:1px solid var(--linea); background:#fff}
+summary{
+  padding:10px 14px; cursor:pointer; font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--tinta-suave); user-select:none;
+}
+summary:hover{background:var(--papel)}
+details table{border:none; border-top:1px solid var(--linea)}
+.nada{
+  padding:16px; text-align:center; color:var(--tinta-suave);
+  font-style:italic; background:#fff; border:1px solid var(--linea);
+}
+.aviso{
+  padding:20px; background:#fff; border:1px solid var(--linea-fuerte);
+  color:var(--tinta-suave); text-align:center;
+}
+.pie{
+  margin-top:48px; padding-top:16px; border-top:1px solid var(--linea);
+  font-size:11px; color:var(--tinta-suave);
+}
+@media(max-width:640px){
+  .envoltura{padding:20px 14px 48px}
+  .tapa h1{font-size:19px}
+  .recorte{max-width:170px}
+  .comparador .conteo{margin-left:0; width:100%}
+}
+</style></head><body><div class="envoltura">
+
+<div class="tapa">
+  <div class="etiqueta">Historial de versiones · Diccionario de datos</div>
+  <h1>t_kdod_out_testcust_dod_ifrs9_120</h1>
+</div>
+
+<div class="comparador">
+  <label for="vA">Comparar</label>
+  <select id="vA"><option value="1.0.0" selected>1.0.0</option><option value="1.2.0">1.2.0</option></select>
+  <span class="flecha">→</span>
+  <select id="vB"><option value="1.0.0">1.0.0</option><option value="1.2.0" selected>1.2.0</option></select>
+  <span class="conteo" id="conteo"></span>
+</div>
+
+<div id="cuerpo"></div>
+
+<section><h2>Versiones registradas <span class="cuenta">2</span></h2>
+<details><summary>Ver todas las versiones</summary>
+<table><thead><tr><th style="width:200px">Versión</th><th>Generada</th>
+<th>Campos</th></tr></thead><tbody><tr><td class="mono"><strong>1.0.0</strong></td><td class="mono">2026-07-21 23:13</td><td class="mono">62</td></tr><tr><td class="mono"><strong>1.2.0</strong></td><td class="mono">2026-07-21 23:15</td><td class="mono">62</td></tr></tbody></table></details></section>
+
+<div class="pie">
+  Generado por Banca Forge · Creador de Diccionarios ·
+  Actualizado 21/07/2026 23:15.
+  La identidad de cada campo es su Nombre legacy; el cambio de posición se
+  reporta aparte para no confundirlo con una modificación real.
+</div>
+
+</div>
+<script>var DATOS = {"objeto": "t_kdod_out_testcust_dod_ifrs9_120", "versiones": [{"v": "1.0.0", "fecha": "2026-07-21 23:13", "campos": 62}, {"v": "1.2.0", "fecha": "2026-07-21 23:15", "campos": 62}], "diffs": {"1.0.0|1.2.0": {"altas": [], "bajas": [], "tecnicos": [{"campo": "gf_cust_wght_cursk_amount", "cambios": [["Longitud", "20", "22"], ["Enteros", "18", "20"]]}], "documentacion": [{"campo": "gf_cust_wght_cursk_amount", "cambios": [["Descripción lógica", "Importe riesgo actual ponderado del cliente. El riesgo actual ponderado será calculado como el resultado de multiplicar el Riesgo Actual del cliente en la base de la cohorte por el denominador ponderado.", " riesgo actual ponderado del cliente. El riesgo actual ponderado será calculado como el resultado de multiplicar el Riesgo Actual del cliente en la base de la cohorte por el denominador ponderado."], ["Descripción legacy", "Importe riesgo actual ponderado del cliente. El riesgo actual ponderado será calculado como el resultado de multiplicar el Riesgo Actual del cliente en la base de la cohorte por el denominador ponderado.", " riesgo actual ponderado del cliente. El riesgo actual ponderado será calculado como el resultado de multiplicar el Riesgo Actual del cliente en la base de la cohorte por el denominador ponderado."]]}], "reordenados": [], "sin_cambios": 61, "total_viejo": 62, "total_nuevo": 62}}};</script>
+<script>
+(function(){
+  var selA = document.getElementById('vA'),
+      selB = document.getElementById('vB'),
+      buscar = document.getElementById('buscar'),
+      cuerpo = document.getElementById('cuerpo'),
+      conteo = document.getElementById('conteo');
+
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function val(v){
+    if(v === null || v === undefined || String(v).trim() === '' ||
+       String(v).toLowerCase() === 'nan'){
+      return '<span class="vacio">(vacío)</span>';
+    }
+    return esc(v);
+  }
+  function corto(v){
+    if(v === null || v === undefined || String(v).trim() === '' ||
+       String(v).toLowerCase() === 'nan'){
+      return '<span class="vacio">(vacío)</span>';
+    }
+    return '<span class="recorte" title="'+esc(v)+'">'+esc(v)+'</span>';
+  }
+
+  function tablaAltas(items){
+    if(!items.length) return '<p class="nada">Ningún campo nuevo.</p>';
+    var filas = items.map(function(c){
+      return '<tr class="fila-a"><td class="campo"><span class="marca a"></span>'+
+        esc(c.campo)+'</td><td>'+val(c.tipo)+'</td><td>'+val(c.longitud)+
+        '</td><td>'+val(c.obligatorio)+'</td><td>'+corto(c.logico)+
+        '</td><td class="mono">'+c.pos+'</td></tr>';
+    }).join('');
+    return '<table><thead><tr><th>Campo</th><th>Tipo</th><th>Longitud</th>'+
+      '<th>Oblig.</th><th>Nombre lógico</th><th>Pos.</th></tr></thead><tbody>'+
+      filas+'</tbody></table>';
+  }
+
+  function tablaBajas(items){
+    if(!items.length) return '<p class="nada">Ningún campo eliminado.</p>';
+    var filas = items.map(function(c){
+      return '<tr class="fila-b"><td class="campo"><span class="marca b"></span>'+
+        esc(c.campo)+'</td><td>'+val(c.tipo)+'</td><td>'+val(c.longitud)+
+        '</td><td>'+corto(c.logico)+'</td><td class="mono">'+c.pos+'</td></tr>';
+    }).join('');
+    return '<table><thead><tr><th>Campo</th><th>Tipo</th><th>Longitud</th>'+
+      '<th>Nombre lógico</th><th>Pos. anterior</th></tr></thead><tbody>'+
+      filas+'</tbody></table>';
+  }
+
+  function tablaMods(items, vacioMsg){
+    if(!items.length) return '<p class="nada">'+vacioMsg+'</p>';
+    var filas = items.map(function(m){
+      var detalle = m.cambios.map(function(c){
+        return '<span class="cambio"><span class="que">'+esc(c[0])+'</span>'+
+          '<span class="antes">'+corto(c[1])+'</span>'+
+          '<span class="a-b">→</span>'+
+          '<span class="despues">'+corto(c[2])+'</span></span>';
+      }).join('');
+      return '<tr class="fila-m"><td class="campo"><span class="marca m"></span>'+
+        esc(m.campo)+'</td><td>'+detalle+'</td></tr>';
+    }).join('');
+    return '<table><thead><tr><th style="width:280px">Campo</th><th>Cambios</th>'+
+      '</tr></thead><tbody>'+filas+'</tbody></table>';
+  }
+
+  function tablaReord(items){
+    if(!items.length) return '';
+    var filas = items.map(function(r){
+      return '<tr><td class="campo">'+esc(r.campo)+'</td><td class="mono">'+
+        r.antes+' <span class="a-b">→</span> '+r.ahora+'</td></tr>';
+    }).join('');
+    return '<section><h2>Cambios de posición <span class="cuenta">'+items.length+
+      '</span></h2><details><summary>Ver campos que cambiaron de posición</summary>'+
+      '<table><thead><tr><th style="width:280px">Campo</th><th>Posición</th>'+
+      '</tr></thead><tbody>'+filas+'</tbody></table></details></section>';
+  }
+
+  function render(){
+    var a = selA.value, b = selB.value;
+
+    if(a === b){
+      cuerpo.innerHTML = '<p class="aviso">Elegí dos versiones distintas para comparar.</p>';
+      conteo.textContent = '';
+      return;
+    }
+    var d = DATOS.diffs[a+'|'+b];
+    if(!d){
+      cuerpo.innerHTML = '<p class="aviso">'+esc(a)+' es posterior a '+esc(b)+
+        '. Invertí el orden para ver los cambios.</p>';
+      conteo.textContent = '';
+      return;
+    }
+
+    var mods = {};
+    d.tecnicos.forEach(function(m){mods[m.campo]=1});
+    d.documentacion.forEach(function(m){mods[m.campo]=1});
+    var totalMod = Object.keys(mods).length;
+
+    conteo.textContent = d.total_viejo + ' → ' + d.total_nuevo + ' campos';
+
+    cuerpo.innerHTML =
+      '<div class="resumen">'+
+        '<div class="tarjeta a"><div class="n">'+d.altas.length+'</div><div class="t">Altas</div></div>'+
+        '<div class="tarjeta b"><div class="n">'+d.bajas.length+'</div><div class="t">Bajas</div></div>'+
+        '<div class="tarjeta m"><div class="n">'+totalMod+'</div><div class="t">Modificados</div></div>'+
+        '<div class="tarjeta q"><div class="n">'+d.sin_cambios+'</div><div class="t">Sin cambios</div></div>'+
+      '</div>'+
+      '<div class="barra"><input type="search" id="buscar2" placeholder="Buscar campo, tipo o valor…" autocomplete="off"></div>'+
+      '<section><h2>Campos nuevos <span class="cuenta">'+d.altas.length+'</span></h2>'+
+        tablaAltas(d.altas)+'</section>'+
+      '<section><h2>Campos eliminados <span class="cuenta">'+d.bajas.length+'</span></h2>'+
+        tablaBajas(d.bajas)+'</section>'+
+      '<section><h2>Cambios técnicos <span class="cuenta">'+d.tecnicos.length+'</span></h2>'+
+        tablaMods(d.tecnicos,'Ningún cambio en tipo, longitud, decimales, llave, obligatorio ni formato.')+'</section>'+
+      '<section><h2>Cambios de documentación <span class="cuenta">'+d.documentacion.length+'</span></h2>'+
+        tablaMods(d.documentacion,'Ningún cambio en nombres lógicos ni descripciones.')+'</section>'+
+      tablaReord(d.reordenados);
+
+    var campoBusqueda = document.getElementById('buscar2');
+    campoBusqueda.addEventListener('input', function(e){
+      var q = e.target.value.toLowerCase().trim();
+      cuerpo.querySelectorAll('tbody tr').forEach(function(tr){
+        tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+      });
+      cuerpo.querySelectorAll('section').forEach(function(s){
+        var filas = s.querySelectorAll('tbody tr');
+        if(!filas.length) return;
+        var visibles = Array.prototype.filter.call(filas, function(t){
+          return t.style.display !== 'none';
+        });
+        s.style.display = visibles.length ? '' : 'none';
+      });
+    });
+  }
+
+  selA.addEventListener('change', render);
+  selB.addEventListener('change', render);
+  render();
+})();
+</script></body></html>

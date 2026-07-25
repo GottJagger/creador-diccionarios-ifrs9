@@ -1,0 +1,18 @@
+# Metadata del objeto (bloque 'Información General' del diccionario).
+# Completa los valores despues de los dos puntos. Una clave por linea.
+# Las lineas que empiezan con # se ignoran.
+
+Tipo de Archivo: DICCIONARIO
+Nombre Legacy: t_kdod_out_testcust_dod_ifrs9_120
+Nombre Físico (Master): t_kdod_out_testcust_dod_ifrs9
+Nombre Lógico: t_kdod_out_testcust_dod_ifrs9
+Descripción objeto: t_kdod_out_testcust_dod_ifrs9
+UUAA RAW: KDOD
+UUAA MASTER: KDOD
+Perímetro: casa
+Nivel de información: pais
+Historico Requerido: 1
+Campo(s) Agrupación / Particiones: g_entific_id;gf_cutoff_date
+Tipo archivo origen: Parquet
+Delimitador archivo origen: N/A
+Version: 1.2.0
